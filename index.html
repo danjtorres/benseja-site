@@ -260,26 +260,39 @@
     }
 
     .hero-photo {
-      width: min(100%, 500px);
+      width: min(100%, 440px);
       position: relative;
       padding: 8px;
       border: 1px solid rgba(215, 173, 98, .8);
-      border-radius: 22px;
+      border-radius: 230px 230px 22px 22px;
       background: rgba(255, 250, 242, .08);
       box-shadow: 0 25px 55px rgba(19, 7, 12, .32);
     }
 
-    .hero-photo img {
+    .carousel-viewport {
       width: 100%;
-      display: block;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      object-fit: cover;
-      transition: opacity .3s ease;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
     }
 
-    .hero-photo img.is-changing,
-    .intro-photo img.is-changing { opacity: .25; }
+    .hero-photo .carousel-viewport {
+      border-radius: 220px 220px 16px 16px;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform .45s cubic-bezier(.22, .61, .36, 1);
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
 
     .carousel-toggle {
       position: absolute;
@@ -303,7 +316,39 @@
       outline-offset: 3px;
     }
 
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 1;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      padding: 0 0 3px;
+      border: 1px solid rgba(255, 250, 242, .72);
+      border-radius: 50%;
+      background: rgba(43, 16, 26, .8);
+      color: var(--paper);
+      cursor: pointer;
+      font: 2rem/1 var(--sans);
+      transform: translateY(-50%);
+      transition: background .18s ease;
+    }
+
+    .carousel-arrow:hover { background: var(--wine); }
+    .carousel-arrow.previous { left: 15px; }
+    .carousel-arrow.next { right: 15px; }
+
+    .carousel-arrow:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
     .carousel-count {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      z-index: 1;
       flex: 0 0 auto;
       padding: 5px 9px;
       border-radius: 999px;
@@ -314,24 +359,8 @@
       font-weight: 700;
       letter-spacing: .04em;
       line-height: 1;
-    }
-
-    .photo-caption {
-      position: absolute;
-      right: 20px;
-      bottom: 20px;
-      left: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 12px 15px;
-      border: 1px solid rgba(215, 173, 98, .5);
-      border-radius: 10px;
-      background: rgba(43, 16, 26, .83);
-      color: var(--paper);
-      font-family: var(--serif);
-      font-size: 1.1rem;
+      transform: translateX(-50%);
+      white-space: nowrap;
     }
 
     .intro {
@@ -373,35 +402,6 @@
       border: 1px solid var(--gold);
       border-radius: 16px;
       box-shadow: 0 18px 42px rgba(74, 29, 43, .14);
-    }
-
-    .intro-photo img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      transition: opacity .3s ease;
-    }
-
-    .intro-photo figcaption {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 13px 18px;
-      background: var(--wine);
-      color: var(--paper);
-      font-family: var(--serif);
-      font-size: 1.08rem;
-      text-align: center;
-    }
-
-    .intro-founder .intro-photo figcaption {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      padding: 0;
-      background: transparent;
     }
 
     .offerings {
@@ -678,9 +678,15 @@
         </div>
 
         <div class="hero-photo" id="dish-carousel" role="region" aria-roledescription="carrossel" aria-label="Destaques do cardápio">
-          <img id="dish-carousel-image" src="assets/sol-na-panela.jpg?v=2" alt="Cuscuz de milho recheado com carne de sol, do cardápio do Benseja" fetchpriority="high">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="dish-carousel-track">
+              <img class="carousel-slide" src="assets/sol-na-panela.jpg?v=3" alt="Sol na Panela: cuscuz de milho recheado com carne de sol, servido aberto sobre uma tábua" fetchpriority="high">
+            </div>
+          </div>
+          <button class="carousel-arrow previous" id="dish-carousel-previous" type="button" aria-label="Foto anterior"><span aria-hidden="true">‹</span></button>
+          <button class="carousel-arrow next" id="dish-carousel-next" type="button" aria-label="Próxima foto"><span aria-hidden="true">›</span></button>
           <button class="carousel-toggle" id="dish-carousel-toggle" type="button" aria-label="Pausar a troca automática das fotos" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
-          <span class="photo-caption"><span class="carousel-count" id="dish-carousel-count" role="img" aria-label="Foto 1 de 2">1 / 2</span><span id="dish-carousel-caption">Sol na Panela · um sabor da casa</span></span>
+          <span class="carousel-count" id="dish-carousel-count" role="img" aria-label="Foto 1 de 4">1 / 4</span>
         </div>
       </div>
     </section>
@@ -694,26 +700,16 @@
           <p>Um espaço acolhedor no Jardim Bonfiglioli para aproveitar uma pausa gostosa ao redor da mesa.</p>
         </div>
         <figure class="intro-photo" role="region" aria-roledescription="carrossel" aria-label="Fotos do ambiente do Benseja">
-          <img id="environment-carousel-image" src="assets/benseja-ambiente.webp" alt="Salão do Benseja com mesas preparadas para receber clientes" loading="lazy" decoding="async">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="environment-carousel-track">
+              <img class="carousel-slide" src="assets/benseja-ambiente.webp" alt="Salão do Benseja com mesas preparadas para receber clientes" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <button class="carousel-arrow previous" id="environment-carousel-previous" type="button" aria-label="Foto anterior"><span aria-hidden="true">‹</span></button>
+          <button class="carousel-arrow next" id="environment-carousel-next" type="button" aria-label="Próxima foto"><span aria-hidden="true">›</span></button>
           <button class="carousel-toggle" id="environment-carousel-toggle" type="button" aria-label="Pausar a troca automática das fotos" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
-          <figcaption><span class="carousel-count" id="environment-carousel-count" role="img" aria-label="Foto 1 de 2">1 / 2</span><span id="environment-carousel-caption">O cantinho do Benseja</span></figcaption>
+          <span class="carousel-count" id="environment-carousel-count" role="img" aria-label="Foto 1 de 2">1 / 2</span>
         </figure>
-      </div>
-    </section>
-
-    <section class="intro intro-founder" id="nos-conheca">
-      <div class="wrap intro-grid">
-        <figure class="intro-photo" role="region" aria-roledescription="carrossel" aria-label="Fotos da Shirlane">
-          <img id="founder-carousel-image" src="assets/shirlane-portrait.png" alt="Shirlane sorrindo com o chapéu de chef durante outro momento do Reel do Benseja" loading="lazy" decoding="async">
-          <button class="carousel-toggle" id="founder-carousel-toggle" type="button" aria-label="Pausar a troca automática das fotos" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
-          <figcaption><span class="carousel-count" id="founder-carousel-count" role="img" aria-label="Foto 1 de 3">1 / 3</span></figcaption>
-        </figure>
-        <div class="intro-text">
-          <span class="eyebrow">Quem faz o Benseja</span>
-          <h2>Nos conheça: esta é a Shirlane.</h2>
-          <p>Proprietária e cozinheira do Benseja, Shirlane coloca carinho nos sabores da casa e em cada detalhe da experiência.</p>
-          <p>Em seus vídeos, ela compartilha os sabores da casa e um pouco do dia a dia do Benseja.</p>
-        </div>
       </div>
     </section>
 
@@ -726,7 +722,7 @@
         </div>
         <div class="cards">
           <article class="card">
-            <img class="card-photo" src="assets/sol-na-panela.jpg?v=2" alt="Sol na Panela: cuscuz de milho recheado com carne de sol" loading="lazy" decoding="async">
+            <img class="card-photo" src="assets/sol-na-panela.jpg?v=3" alt="Sol na Panela: cuscuz de milho recheado com carne de sol" loading="lazy" decoding="async">
             <div class="card-content">
               <span class="card-number">Cuscuz · carnes</span>
               <h3>Sol na Panela</h3>
@@ -764,6 +760,28 @@
       </div>
     </section>
 
+    <section class="intro intro-founder" id="nos-conheca">
+      <div class="wrap intro-grid">
+        <figure class="intro-photo" role="region" aria-roledescription="carrossel" aria-label="Fotos da Shirlane">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="founder-carousel-track">
+              <img class="carousel-slide" src="assets/shirlane-portrait.png" alt="Shirlane sorrindo com o chapéu de chef durante outro momento do Reel do Benseja" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <button class="carousel-arrow previous" id="founder-carousel-previous" type="button" aria-label="Foto anterior"><span aria-hidden="true">‹</span></button>
+          <button class="carousel-arrow next" id="founder-carousel-next" type="button" aria-label="Próxima foto"><span aria-hidden="true">›</span></button>
+          <button class="carousel-toggle" id="founder-carousel-toggle" type="button" aria-label="Pausar a troca automática das fotos" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+          <span class="carousel-count" id="founder-carousel-count" role="img" aria-label="Foto 1 de 3">1 / 3</span>
+        </figure>
+        <div class="intro-text">
+          <span class="eyebrow">Quem faz o Benseja</span>
+          <h2>Nos conheça: esta é a Shirlane.</h2>
+          <p>Proprietária e cozinheira do Benseja, Shirlane coloca carinho nos sabores da casa e em cada detalhe da experiência.</p>
+          <p>Em seus vídeos, ela compartilha os sabores da casa e um pouco do dia a dia do Benseja.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="visit" id="visite">
       <div class="wrap visit-grid">
         <div>
@@ -797,23 +815,79 @@
     </div>
   </footer>
   <script>
-    function initializeImageCarousel(image, caption, toggle, counter, slides) {
+    function initializeImageCarousel(track, toggle, counter, previous, next, slides) {
       let activeSlide = 0;
       let rotationTimer = null;
+      let wrapTransitionHandler = null;
       let rotationPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      const images = slides.map((slide, index) => {
+        const image = index === 0 ? track.querySelector("img") : document.createElement("img");
+        image.classList.add("carousel-slide");
+        image.src = slide.src;
+        image.alt = slide.alt;
+        image.loading = "eager";
+        image.decoding = "async";
+        image.setAttribute("aria-hidden", String(index !== activeSlide));
+        image.addEventListener("error", () => console.error(`Não foi possível carregar a imagem: ${image.src}`));
+        if (index > 0) track.appendChild(image);
+        return image;
+      });
+
+      const leadingClone = images[images.length - 1].cloneNode();
+      leadingClone.alt = "";
+      leadingClone.setAttribute("aria-hidden", "true");
+      const trailingClone = images[0].cloneNode();
+      trailingClone.alt = "";
+      trailingClone.setAttribute("aria-hidden", "true");
+      track.prepend(leadingClone);
+      track.appendChild(trailingClone);
+
+      function snapToActiveSlide() {
+        track.style.transition = "none";
+        track.style.transform = `translateX(-${(activeSlide + 1) * 100}%)`;
+        track.offsetHeight;
+        track.style.transition = "";
+      }
+
+      function showSlide(offset) {
+        if (wrapTransitionHandler !== null) {
+          track.removeEventListener("transitionend", wrapTransitionHandler);
+          wrapTransitionHandler = null;
+          snapToActiveSlide();
+        }
+
+        const previousSlide = activeSlide;
+        activeSlide = (activeSlide + offset + slides.length) % slides.length;
+        const wrappedForward = offset > 0 && previousSlide === slides.length - 1 && activeSlide === 0;
+        const wrappedBackward = offset < 0 && previousSlide === 0 && activeSlide === slides.length - 1;
+        const targetIndex = wrappedForward ? slides.length + 1 : wrappedBackward ? 0 : activeSlide + 1;
+        track.style.transform = `translateX(-${targetIndex * 100}%)`;
+        images.forEach((image, index) => image.setAttribute("aria-hidden", String(index !== activeSlide)));
+        counter.textContent = `${activeSlide + 1} / ${slides.length}`;
+        counter.setAttribute("aria-label", `Foto ${activeSlide + 1} de ${slides.length}`);
+
+        if (wrappedForward || wrappedBackward) {
+          wrapTransitionHandler = event => {
+            if (event.target !== track || event.propertyName !== "transform") return;
+            track.removeEventListener("transitionend", wrapTransitionHandler);
+            wrapTransitionHandler = null;
+            snapToActiveSlide();
+          };
+          track.addEventListener("transitionend", wrapTransitionHandler);
+        }
+      }
+
       function showNextSlide() {
-        activeSlide = (activeSlide + 1) % slides.length;
-        const slide = slides[activeSlide];
-        image.classList.add("is-changing");
-        window.setTimeout(() => {
-          image.src = slide.src;
-          image.alt = slide.alt;
-          if (caption) caption.textContent = slide.caption;
-          counter.textContent = `${activeSlide + 1} / ${slides.length}`;
-          counter.setAttribute("aria-label", `Foto ${activeSlide + 1} de ${slides.length}`);
-          image.classList.remove("is-changing");
-        }, 160);
+        showSlide(1);
+      }
+
+      function navigateBy(offset) {
+        showSlide(offset);
+        if (!rotationPaused) {
+          if (rotationTimer !== null) window.clearInterval(rotationTimer);
+          rotationTimer = window.setInterval(showNextSlide, 5000);
+        }
       }
 
       function syncRotationControl() {
@@ -836,8 +910,13 @@
         syncRotationControl();
       }
 
-      image.addEventListener("error", () => console.error(`Não foi possível carregar a imagem: ${image.src}`));
+      track.style.transition = "none";
+      track.style.transform = "translateX(-100%)";
+      track.offsetHeight;
+      track.style.transition = "";
       toggle.addEventListener("click", () => setRotationPaused(!rotationPaused));
+      previous.addEventListener("click", () => navigateBy(-1));
+      next.addEventListener("click", () => navigateBy(1));
       syncRotationControl();
       if (!rotationPaused) {
         rotationTimer = window.setInterval(showNextSlide, 5000);
@@ -845,46 +924,53 @@
     }
 
     initializeImageCarousel(
-      document.getElementById("environment-carousel-image"),
-      document.getElementById("environment-carousel-caption"),
+      document.getElementById("environment-carousel-track"),
       document.getElementById("environment-carousel-toggle"),
       document.getElementById("environment-carousel-count"),
+      document.getElementById("environment-carousel-previous"),
+      document.getElementById("environment-carousel-next"),
       [
         {
           src: "assets/benseja-ambiente.webp",
-          alt: "Salão do Benseja com mesas preparadas para receber clientes",
-          caption: "O cantinho do Benseja"
+          alt: "Salão do Benseja com mesas preparadas para receber clientes"
         },
         {
           src: "assets/benseja-ambiente-salao.jpg",
-          alt: "Interior do Benseja com mesas, bancos e iluminação acolhedora",
-          caption: "Um espaço acolhedor para compartilhar"
+          alt: "Interior do Benseja com mesas, bancos e iluminação acolhedora"
         }
       ]
     );
     initializeImageCarousel(
-      document.getElementById("dish-carousel-image"),
-      document.getElementById("dish-carousel-caption"),
+      document.getElementById("dish-carousel-track"),
       document.getElementById("dish-carousel-toggle"),
       document.getElementById("dish-carousel-count"),
+      document.getElementById("dish-carousel-previous"),
+      document.getElementById("dish-carousel-next"),
       [
         {
-          src: "assets/sol-na-panela.jpg?v=2",
-          alt: "Cuscuz de milho recheado com carne de sol, do cardápio do Benseja",
-          caption: "Sol na Panela · um sabor da casa"
+          src: "assets/sol-na-panela.jpg?v=3",
+          alt: "Sol na Panela: cuscuz de milho recheado com carne de sol, servido aberto sobre uma tábua"
         },
         {
-          src: "assets/frango-cremoso.jpg",
-          alt: "Cuscuz de milho recheado com frango cremoso, do cardápio do Benseja",
-          caption: "Frango Cremoso · um sabor da casa"
+          src: "assets/cuscuz-queijo-salada.jpg",
+          alt: "Cuscuz de milho coberto com queijo dourado, tomate e ervas em um prato de vidro"
+        },
+        {
+          src: "assets/cuscuz-frango.jpg",
+          alt: "Cuscuz de milho aberto e recheado com frango desfiado e milho"
+        },
+        {
+          src: "assets/cuscuz-queijo-cremoso.jpg",
+          alt: "Cuscuz coberto com creme branco e ervas, servido em prato decorado"
         }
       ]
     );
     initializeImageCarousel(
-      document.getElementById("founder-carousel-image"),
-      null,
+      document.getElementById("founder-carousel-track"),
       document.getElementById("founder-carousel-toggle"),
       document.getElementById("founder-carousel-count"),
+      document.getElementById("founder-carousel-previous"),
+      document.getElementById("founder-carousel-next"),
       [
         {
           src: "assets/shirlane-portrait.png",

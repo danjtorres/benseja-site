@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a1d2b">
+  <meta name="description" content="Benseja Cuscuzeria e Café: cuscuz doce e salgado, café passado na hora, almoço e brunch no Jardim Bonfiglioli, em São Paulo.">
+  <meta property="og:title" content="Benseja | Cuscuzeria e Café">
+  <meta property="og:description" content="Gastronomia afetiva contemporânea no Jardim Bonfiglioli. Conheça a casa, veja o cardápio e trace sua rota.">
+  <title>Benseja | Cuscuzeria e Café em São Paulo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #4a1d2b;
+      --cream: #f4eadb;
+      --paper: #fffaf2;
+      --gold: #d7ad62;
+      --rust: #a44e36;
+      --ink: #38262b;
+      --muted: #746166;
+      --line: rgba(74, 29, 43, .16);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      background: var(--wine);
+      color: #fffaf0;
+      font-size: .82rem;
+      letter-spacing: .04em;
+      text-align: center;
+      padding: 9px 16px;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--wine);
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      display: block;
+      margin-top: 3px;
+      font-size: .65rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: .92rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--rust); }
+
+    .nav-links .nav-cta {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--wine);
+      color: white;
+    }
+
+    .hero {
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 87% 14%, rgba(215, 173, 98, .16), transparent 34%),
+        var(--wine);
+    }
+
+    .hero .eyebrow { color: var(--gold); }
+
+    .hero-grid {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 44px;
+      padding-block: 74px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--rust);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 650px;
+      margin: 18px 0;
+      color: var(--paper);
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.25rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .99;
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-copy {
+      max-width: 510px;
+      margin-bottom: 27px;
+      color: rgba(255, 250, 242, .82);
+      font-size: 1.1rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--wine);
+      font-size: .92rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #e4c27f;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--paper);
+      border-color: rgba(255, 250, 242, .62);
+    }
+
+    .button.secondary:hover { background: rgba(255, 255, 255, .08); }
+
+    .hero-photo {
+      width: min(100%, 440px);
+      position: relative;
+      padding: 8px;
+      border: 1px solid rgba(215, 173, 98, .8);
+      border-radius: 230px 230px 22px 22px;
+      background: rgba(255, 250, 242, .08);
+      box-shadow: 0 25px 55px rgba(19, 7, 12, .32);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 5;
+      border-radius: 220px 220px 16px 16px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      padding: 12px 15px;
+      border: 1px solid rgba(215, 173, 98, .5);
+      border-radius: 10px;
+      background: rgba(43, 16, 26, .83);
+      color: var(--paper);
+      font-family: var(--serif);
+      font-size: 1.1rem;
+    }
+
+    .intro {
+      padding: 94px 0;
+      background: var(--paper);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 58px;
+      align-items: center;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.07;
+    }
+
+    .intro-text {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .intro-text p:last-child { margin-bottom: 0; }
+
+    .intro-photo {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 18px 42px rgba(74, 29, 43, .14);
+    }
+
+    .intro-photo img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .offerings {
+      padding: 94px 0 102px;
+    }
+
+    .section-heading {
+      max-width: 640px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow { justify-content: center; }
+
+    .section-heading h2 { margin: 14px 0 12px; }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 12px 30px rgba(74, 29, 43, .08);
+    }
+
+    .card-photo {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px 19px 22px;
+    }
+
+    .card-number {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--rust);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .visit {
+      padding: 86px 0;
+      background: var(--wine);
+      color: #fffaf0;
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .visit h2 { color: #fffaf0; }
+
+    .visit .eyebrow { color: #f1c36e; }
+
+    .visit-copy {
+      max-width: 510px;
+      color: rgba(255, 250, 240, .76);
+    }
+
+    .visit .button {
+      border-color: #f1c36e;
+      background: #f1c36e;
+      color: var(--wine);
+    }
+
+    .visit .button:hover { background: #ffcf78; }
+
+    .visit .button.secondary {
+      border-color: rgba(255, 250, 240, .5);
+      background: transparent;
+      color: #fffaf0;
+    }
+
+    .visit .button.secondary:hover { background: rgba(255, 255, 255, .08); }
+
+    .contact-card {
+      padding: 29px;
+      border: 1px solid rgba(255, 250, 240, .22);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .055);
+    }
+
+    .contact-item + .contact-item {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 250, 240, .16);
+    }
+
+    .contact-label {
+      display: block;
+      margin-bottom: 5px;
+      color: #f1c36e;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      display: block;
+      color: #fffaf0;
+      text-decoration: none;
+    }
+
+    .contact-value:hover { text-decoration: underline; }
+
+    .visit-note {
+      margin: 19px 0 0;
+      color: rgba(255, 250, 240, .65);
+      font-size: .85rem;
+    }
+
+    footer {
+      padding: 25px 0;
+      background: #2b101a;
+      color: rgba(255, 250, 240, .7);
+      font-size: .84rem;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    footer a { color: #fffaf0; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .nav { min-height: 70px; }
+      .nav-links { gap: 13px; font-size: .82rem; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links .nav-cta { padding: 9px 13px; }
+      .hero-grid {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding-block: 64px 32px;
+      }
+      h1 { font-size: clamp(3.1rem, 14vw, 5rem); }
+      .hero-copy { font-size: 1rem; }
+      .hero-photo { width: min(100%, 360px); justify-self: center; }
+      .intro, .offerings { padding-block: 68px; }
+      .intro-grid, .visit-grid { grid-template-columns: 1fr; gap: 25px; }
+      .intro-photo { max-width: 430px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .card { min-height: auto; }
+      .card-content { padding: 15px; }
+      .visit { padding-block: 68px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Cuscuz &amp; café no Jardim Bonfiglioli, São Paulo</div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Benseja, início">
+        <img class="brand-logo" src="assets/benseja-avatar.jpg" alt="">
+        <span>
+          <span class="brand-name">Benseja</span>
+          <span class="brand-subtitle">Cuscuzeria &amp; Café</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">A casa</a>
+        <a href="#sabores">Sabores</a>
+        <a href="#visite">Localização</a>
+        <a class="nav-cta" href="https://instadelivery.com.br/bensejacuscuzeriaecafe" target="_blank" rel="noopener noreferrer">Ver cardápio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Gastronomia afetiva contemporânea</span>
+          <h1>Cuscuz nordestino, feito com <em>afeto.</em></h1>
+          <p class="hero-copy">Cuscuz doce e salgado, café passado na hora, almoço e brunch — gastronomia afetiva contemporânea no Jardim Bonfiglioli.</p>
+          <div class="actions">
+            <a class="button" href="https://instadelivery.com.br/bensejacuscuzeriaecafe" target="_blank" rel="noopener noreferrer">Conheça o cardápio <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Eng.+Heitor+Ant%C3%B4nio+Eiras+Garcia%2C+66%2C+Jardim+Bonfiglioli%2C+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener noreferrer">Como chegar</a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img src="assets/sol-na-panela.jpg" alt="Cuscuz de milho recheado com carne de sol, do cardápio do Benseja" fetchpriority="high">
+          <span class="photo-caption">Sol na Panela · um sabor da casa</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="sobre">
+      <div class="wrap intro-grid">
+        <div class="intro-text">
+          <span class="eyebrow">Sobre o Benseja</span>
+          <h2>Seu cantinho aconchegante no Butantã.</h2>
+          <p>O Benseja é uma cuscuzeria e café de gastronomia afetiva contemporânea. A casa celebra o cuscuz nordestino em versões doces e salgadas, junto de café passado na hora, almoço e brunch.</p>
+          <p>Na cozinha, a Shirlane coloca cuidado em cada preparo. Mais do que uma refeição, a proposta é receber bem e criar momentos gostosos ao redor da mesa.</p>
+        </div>
+        <figure class="intro-photo">
+          <img src="assets/benseja-ambiente.webp" alt="Salão aconchegante do Benseja com mesas preparadas para receber clientes" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="offerings" id="sabores">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Da nossa cozinha</span>
+          <h2>Sabores para descobrir.</h2>
+          <p>Alguns itens que aparecem no cardápio. Consulte opções, preços e disponibilidade atualizados no menu online.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img class="card-photo" src="assets/sol-na-panela.jpg" alt="Sol na Panela: cuscuz de milho recheado com carne de sol" loading="lazy" decoding="async">
+            <div class="card-content">
+              <span class="card-number">Cuscuz · carnes</span>
+              <h3>Sol na Panela</h3>
+              <p>Carne de sol cozida lentamente, envolvida no cuscuz de milho.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-photo" src="assets/frango-cremoso.jpg" alt="Cuscuz de milho recheado com frango cremoso" loading="lazy" decoding="async">
+            <div class="card-content">
+              <span class="card-number">Cuscuz · frango</span>
+              <h3>Frango cremoso</h3>
+              <p>Frango desfiado com o requeijão artesanal da casa.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-photo" src="assets/cuscuz-chocolate.jpg" alt="Cuscuz de milho coberto com chocolate e amendoim" loading="lazy" decoding="async">
+            <div class="card-content">
+              <span class="card-number">Cuscuz · doce</span>
+              <h3>Chocolate 70%</h3>
+              <p>Cuscuz recheado e coberto com chocolate 70% cacau.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-photo" src="assets/benseja-cafe-instagram.jpg" alt="Café sendo preparado na hora no Benseja" loading="lazy" decoding="async">
+            <div class="card-content">
+              <span class="card-number">Café</span>
+              <h3>Passado na hora</h3>
+              <p>Uma pausa gostosa para acompanhar o cuscuz ou o brunch.</p>
+            </div>
+          </article>
+        </div>
+        <div class="actions" style="justify-content:center; margin-top:32px">
+          <a class="button" href="https://instadelivery.com.br/bensejacuscuzeriaecafe" target="_blank" rel="noopener noreferrer">Ver cardápio completo <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visite">
+      <div class="wrap visit-grid">
+        <div>
+          <span class="eyebrow">Venha conhecer</span>
+          <h2>Uma mesa esperando por você.</h2>
+          <p class="visit-copy">Estamos no Jardim Bonfiglioli, em São Paulo. Confira os horários atualizados e trace sua rota antes de sair.</p>
+          <div class="actions">
+            <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Eng.+Heitor+Ant%C3%B4nio+Eiras+Garcia%2C+66%2C+Jardim+Bonfiglioli%2C+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener noreferrer">Abrir no Google Maps <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://www.instagram.com/bensejacuscuzeriaecafe/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-item">
+            <span class="contact-label">Endereço</span>
+            <a class="contact-value" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Eng.+Heitor+Ant%C3%B4nio+Eiras+Garcia%2C+66%2C+Jardim+Bonfiglioli%2C+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener noreferrer">Av. Eng. Heitor Antônio Eiras Garcia, 66<br>Jardim Bonfiglioli, São Paulo – SP<br>CEP 05588-000</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Fale com a gente</span>
+            <a class="contact-value" href="https://wa.me/5511941831569" target="_blank" rel="noopener noreferrer">(11) 94183-1569 · WhatsApp</a>
+          </div>
+          <p class="visit-note">Horários e disponibilidade podem mudar. Consulte as informações atualizadas no <a href="https://share.google/rloBLKtxCwYslDa7Z" target="_blank" rel="noopener noreferrer">Google</a> ou no <a href="https://www.instagram.com/bensejacuscuzeriaecafe/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© Benseja Cuscuzeria &amp; Café</span>
+      <span>Gastronomia afetiva contemporânea · <a href="https://www.instagram.com/bensejacuscuzeriaecafe/" target="_blank" rel="noopener noreferrer">@bensejacuscuzeriaecafe</a></span>
+    </div>
+  </footer>
+</body>
+</html>

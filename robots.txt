@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Google Search e recursos de IA generativa do Google.
+User-agent: Googlebot
+Allow: /
+
+# Permite que o conteúdo seja considerado para produtos de IA do Google,
+# incluindo grounding e treinamento do Gemini, além da indexação normal.
+User-agent: Google-Extended
+Allow: /
+
+# Busca do ChatGPT e rastreamento para futuros modelos da OpenAI.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+Sitemap: https://bensejacuscuzeriaecafe.com.br/sitemap.xml
